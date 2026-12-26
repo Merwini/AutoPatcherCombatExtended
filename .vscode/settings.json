@@ -1,4 +1,4 @@
 ﻿{
     "dotnet.preferCSharpExtension":  true,
-    "dotnet.defaultSolution":  "AutoPatcherCombatExtended.sln"
+    "dotnet.defaultSolution":  "Source/AutoPatcherCombatExtended/AutoPatcherCombatExtended.sln"
 }
