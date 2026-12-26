@@ -1,0 +1,27 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>nuff.$(MSBuildProjectName)</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <ModRoot>$(MSBuildThisFileDirectory)../..</ModRoot>
+    <WorkshopRoot Condition="'$(WorkshopRoot)' == ''">$(ModRoot)/../../../../workshop/content/294100</WorkshopRoot>
+
+    <!-- RimWorld supplies the dependencies. Only deploy the mod DLLs. -->
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugSymbols>false</DebugSymbols>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5041" ExcludeAssets="runtime" />
+    <PackageReference Include="Lib.Harmony" Version="2.4.3" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Krafs.Publicizer" Version="2.3.2" PrivateAssets="all" ExcludeAssets="runtime" />
+    <Reference Include="CombatExtended" Private="false">
+      <HintPath>$(WorkshopRoot)/2890901044/Assemblies/CombatExtended.dll</HintPath>
+    </Reference>
+    <Publicize Include="Assembly-CSharp" />
+  </ItemGroup>
+</Project>

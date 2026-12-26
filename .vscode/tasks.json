@@ -4,14 +4,13 @@
                   {
                       "label":  "Build APCE",
                       "type":  "process",
-                      "command":  "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\MSBuild\\Current\\Bin\\MSBuild.exe",
+                      "command":  "dotnet",
                       "args":  [
+                                   "build",
                                    "${workspaceFolder}\\Source\\AutoPatcherCombatExtended\\AutoPatcherCombatExtended.sln",
-                                   "/restore",
-                                   "/t:Build",
-                                   "/p:Configuration=${input:configuration}",
-                                   "/p:Platform=Any CPU",
-                                   "/nologo"
+                                   "--configuration",
+                                   "${input:configuration}",
+                                   "--nologo"
                                ],
                       "options":  {
                                       "cwd":  "${workspaceFolder}"
@@ -29,10 +28,9 @@
                        "type":  "pickString",
                        "description":  "Build configuration",
                        "options":  [
-                                       "Debug",
                                        "Release"
                                    ],
-                       "default":  "Debug"
+                       "default":  "Release"
                    }
                ]
 }
