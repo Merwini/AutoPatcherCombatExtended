@@ -183,7 +183,8 @@ namespace nuff.AutoPatcherCombatExtended;
 			#region leftSide
 
 			Rect leftRect = bottomRect.LeftHalf().RightPart(pct: 0.9f).LeftPart(pct: 0.9f);
-			GUI.BeginGroup(position: leftRect, style: new GUIStyle(other: GUI.skin.box));
+			GUI.Box(leftRect, GUIContent.none, GUI.skin.box);
+			GUI.BeginGroup(leftRect);
 			List<ModContentPack> tempList2 = rightList;
 			List<ModContentPack> tempList = leftList.Where(predicate: mcp => mcp.Name.ToLower().Contains(tempString.ToLower())
 																		&& !tempList2.Contains(mcp)).ToList();
@@ -215,7 +216,8 @@ namespace nuff.AutoPatcherCombatExtended;
 
 			Widgets.Label(rect: labelRect.RightHalf().RightPart(pct: 0.9f), label: columnLabel);
 			Rect rightRect = bottomRect.RightHalf().RightPart(pct: 0.9f).LeftPart(pct: 0.9f);
-			GUI.BeginGroup(position: rightRect, style: GUI.skin.box);
+			GUI.Box(rightRect, GUIContent.none, GUI.skin.box);
+			GUI.BeginGroup(rightRect);
 			num = 6f;
 			Widgets.BeginScrollView(outRect: rightRect.AtZero(), scrollPosition: ref rightScrollPosition,
 									viewRect: new Rect(x: 0f, y: 0f, width: rightRect.width / 10 * 9, height: rightList.Count * 32f));
@@ -285,7 +287,8 @@ namespace nuff.AutoPatcherCombatExtended;
 			#region leftSide
 
 			Rect leftRect = bottomRect.LeftHalf().RightPart(pct: 0.9f).LeftPart(pct: 0.9f);
-			GUI.BeginGroup(position: leftRect, style: new GUIStyle(other: GUI.skin.box));
+			GUI.Box(leftRect, GUIContent.none, GUI.skin.box);
+			GUI.BeginGroup(leftRect);
 			List<Def> tempLeftList = modDataHolder.defsToPatch
 				.Where(kvp => kvp.Value == APCEConstants.NeedsPatch.no && kvp.Key.label != null && kvp.Key.label.ToLower().Contains(tempString.ToLower()))
 				.Select(kvp => kvp.Key)
@@ -324,7 +327,8 @@ namespace nuff.AutoPatcherCombatExtended;
 
 			Widgets.Label(rect: labelRect.RightHalf().RightPart(pct: 0.9f), label: columnLabel);
 			Rect rightRect = bottomRect.RightHalf().RightPart(pct: 0.9f).LeftPart(pct: 0.9f);
-			GUI.BeginGroup(position: rightRect, style: GUI.skin.box);
+			GUI.Box(rightRect, GUIContent.none, GUI.skin.box);
+			GUI.BeginGroup(rightRect);
 			num = 6f;
 			Widgets.BeginScrollView(outRect: rightRect.AtZero(), scrollPosition: ref rightScrollPosition,
 									viewRect: new Rect(x: 0f, y: 0f, width: rightRect.width / 10 * 9, height: tempRightList.Count * 32f));

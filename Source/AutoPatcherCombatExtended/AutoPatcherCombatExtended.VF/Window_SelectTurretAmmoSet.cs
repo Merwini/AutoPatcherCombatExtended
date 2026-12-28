@@ -80,7 +80,9 @@ class Window_SelectTurretAmmoSet : Window
                 Rect rowRect = new Rect(x: 5, y: num, width: listArea.width - 6, height: 30);
                 Widgets.DrawHighlightIfMouseover(rowRect);
                 if (def == selectedDef)
+                {
                     Widgets.DrawHighlightSelected(rowRect);
+                }
                 if (selector == APCEConstants.DefNameOrLabel.defName)
                 {
                     Widgets.Label(rowRect, def.defName);
